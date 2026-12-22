@@ -10,6 +10,11 @@ tabelas = {
     "a_pagar": a_pagar,
 }
 
+# Mudando os montantes para float e arredondando para 2 casas decimais
+tabelas["atrasos"]['liquido_esperado'] = tabelas["atrasos"]['liquido_esperado'].round(2).astype('float')
+tabelas["a_receber"]['a_receber'] = tabelas["a_receber"]['a_receber'].round(2).astype('float')
+tabelas["a_pagar"]['a_pagar'] = tabelas["a_pagar"]['a_pagar'].round(2).astype('float')
+
 db_path = Path(__file__).resolve().parent / "banco.db"
 
 with sqlite3.connect(db_path) as conn:
