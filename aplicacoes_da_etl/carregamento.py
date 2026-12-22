@@ -10,10 +10,18 @@ tabelas = {
     "a_pagar": a_pagar,
 }
 
-# Mudando os montantes para float e arredondando para 2 casas decimais
-tabelas["atrasos"]['liquido_esperado'] = tabelas["atrasos"]['liquido_esperado'].round(2).astype('float')
-tabelas["a_receber"]['a_receber'] = tabelas["a_receber"]['a_receber'].round(2).astype('float')
-tabelas["a_pagar"]['a_pagar'] = tabelas["a_pagar"]['a_pagar'].round(2).astype('float')
+# Tornando os montantes compatíveis com o Power BI:
+tabelas["atrasos"]['inteiro'] = tabelas["atrasos"]['liquido_esperado'].astype('int')
+tabelas["atrasos"]['decimal'] = (100 * (tabelas["atrasos"]['liquido_esperado'] - tabelas["atrasos"]['inteiro'])).astype('int')
+tabelas["atrasos"]['liquido_esperado'] = tabelas["atrasos"]['inteiro'].astype('str') + ',' + tabelas["atrasos"]['decimal'].astype('str')
+
+tabelas["a_receber"]['inteiro'] = tabelas["a_receber"]['a_receber'].astype('int')
+tabelas["a_receber"]['decimal'] = (100 * (tabelas["a_receber"]['a_receber'] - tabelas["a_receber"]['inteiro'])).astype('int')
+tabelas["a_receber"]['a_receber'] = tabelas["a_receber"]['inteiro'].astype('str') + ',' + tabelas["a_receber"]['decimal'].astype('str')
+
+tabelas["a_pagar"]['inteiro'] = tabelas["a_pagar"]['a_pagar'].astype('int')
+tabelas["a_pagar"]['decimal'] = (100 * (tabelas["a_pagar"]['a_pagar'] - tabelas["a_pagar"]['inteiro'])).astype('int')
+tabelas["a_pagar"]['a_pagar'] = tabelas["a_pagar"]['inteiro'].astype('str') + ',' + tabelas["a_pagar"]['decimal'].astype('str')
 
 db_path = Path(__file__).resolve().parent / "banco.db"
 
