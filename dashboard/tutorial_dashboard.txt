@@ -1,0 +1,2 @@
+1 - Abra o arquivo 'nexus_pay_reconciliacao.pbix' no seu Power BI;
+2 - Se possível, abra também no seu Power BI as fontes de dados usadas, salvas nos arquivos 'a_pagar.csv', 'a_receber.csv' e 'atrasos.csv'.
